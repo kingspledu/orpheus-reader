@@ -1,0 +1,10 @@
+{
+  "schema": "drama-review-draft-1",
+  "book_sha256": "4a7866d398943b0354124952a5056849c1b58f8eb2b35133278c43ffe5a8e9c4",
+  "sentences": 173,
+  "approved": false,
+  "files": {
+    "DRAMA_SCRIPT.html": "06e9592de0b537bd168c2f3d10af1f4c660a7ddf41bd2db229eef9b127ee1c58",
+    "DRAMA_SCRIPT.md": "d93682a4dd956d38193bc12f54c23f93ff78acd969dba5a998a6e7cde5942eda"
+  }
+}

@@ -1,4 +1,6 @@
 raw_sheets/
+tts_pipeline/reproduction-source.zip
+tts_pipeline/skill_src/
 __pycache__/
 *.pyc
 .DS_Store
