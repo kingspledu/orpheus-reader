@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backgrounds — Orpheus and the Golden Lyre</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .meta-wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .meta-nav { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+    .meta-nav a { padding: .45rem .9rem; border-radius: 999px; border: 1px solid #d8cfc0; text-decoration: none; color: inherit; font-size: .9rem; }
+    .meta-nav a.active { background: #8c5a2b; color: #fff; border-color: #8c5a2b; }
+    .bg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+    .bg-card { background: #fffdf9; border: 1px solid #e5dccb; border-radius: 14px; overflow: hidden; }
+    .bg-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #d6d6d6; display: block; }
+    .bg-body { padding: 1rem 1.1rem; }
+    .bg-body h3 { margin: 0 0 .35rem; }
+    .bg-token { font-size: .82rem; line-height: 1.5; color: #4a433b; background: #f7f3eb; padding: .65rem .8rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="meta-wrap">
+    <nav class="meta-nav">
+      <a href="index.html">← 읽기 책으로</a>
+      <a href="characters.html">캐릭터 일관성</a>
+      <a href="backgrounds.html" class="active">배경 시트</a>
+      <a href="vocabulary.html">단어장</a>
+      <a href="activities.html">말하기 활동</a>
+    </nav>
+    <h1>🏞️ Core Location Bible — Orpheus and the Golden Lyre</h1>
+    <p>지상의 황금빛 트라키아 숲에서 아르고호, 어두운 동굴 계단, 스틱스 강, 하데스의 흑요석 왕좌 홀까지 6개 핵심 배경의 실사 로케이션 일관성을 고정했습니다.</p>
+    <div id="bgGrid" class="bg-grid"></div>
+  </div>
+  <script>
+    fetch('data/backgrounds.json').then(r => r.json()).then(data => {
+      const grid = document.getElementById('bgGrid');
+      data.backgrounds.forEach(b => {
+        const card = document.createElement('article');
+        card.className = 'bg-card';
+        card.innerHTML = `
+          <img src="${b.sheet_image}" alt="${b.name}" onerror="this.style.opacity='0.25'" />
+          <div class="bg-body">
+            <h3>${b.name} <small style="color:#7d6d5b;font-weight:400;">(Ch. ${b.pages.join(', ')})</small></h3>
+            <div class="bg-token">${b.prompt_token}</div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

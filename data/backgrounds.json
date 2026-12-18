@@ -1,0 +1,48 @@
+{
+  "project": "Orpheus and the Golden Lyre",
+  "style_lock": "Photorealistic 35mm Kodak Portra film photography, real Mediterranean and volcanic cave locations, natural cinematography, no illustration, no animation, no 3D render",
+  "backgrounds": [
+    {
+      "id": "thrace_woods",
+      "name": "Sunlit Woods & River of Thrace",
+      "pages": [1, 2, 4, 11],
+      "sheet_image": "assets/backgrounds/thrace_woods_sheet.png",
+      "prompt_token": "Sunlit ancient Thracian countryside in northern Greece: towering mossy oak and willow trees beside a crystal-clear rushing mountain stream, dappled golden-hour sunlight filtering through green leaves, wildflower meadows, warm natural limestone boulders, distant hazy blue mountains"
+    },
+    {
+      "id": "argo_sea",
+      "name": "The Argo & Foggy Siren Rocks",
+      "pages": [3],
+      "sheet_image": "assets/backgrounds/argo_sea_sheet.png",
+      "prompt_token": "Ancient Greek wooden fifty-oared galley ship (the Argo) sailing across deep Aegean blue waves under misty sea fog, weathered oak deck, canvas square sail, jagged dark coastal sea stacks and rocky cliffs shrouded in pale marine mist"
+    },
+    {
+      "id": "wedding_meadow",
+      "name": "Eurydice's Wildflower Meadow",
+      "pages": [4, 5],
+      "sheet_image": "assets/backgrounds/wedding_meadow_sheet.png",
+      "prompt_token": "Lush sunlit Greek valley meadow filled with tall green grass, bright yellow wildflowers, white daisies, fluttering butterflies, warm sun-baked flat fieldstones, soft golden Mediterranean afternoon light with cypress trees on the distant ridge"
+    },
+    {
+      "id": "cave_descent",
+      "name": "The Cave Entrance & Steep Dark Stairs",
+      "pages": [6, 9, 10],
+      "sheet_image": "assets/backgrounds/cave_descent_sheet.png",
+      "prompt_token": "Ancient rugged limestone cave mouth carved into a rocky Greek hillside leading down steep damp stone steps into subterranean darkness, curling cold gray mist, wet echoing cavern walls, dramatic shaft of golden daylight at the tunnel opening contrasting with deep cool slate-blue shadows below"
+    },
+    {
+      "id": "river_styx",
+      "name": "The Black River Styx & Underworld Gates",
+      "pages": [7],
+      "sheet_image": "assets/backgrounds/river_styx_sheet.png",
+      "prompt_token": "Vast cavernous underground river Styx with still mirror-black water, low silver mist drifting across the surface, weathered wooden ferryboat, colossal dark basalt cavern arches and massive bronze-bound stone gates of the Underworld lit by faint flickering torchlight"
+    },
+    {
+      "id": "hades_hall",
+      "name": "The Obsidian Throne Hall of Hades",
+      "pages": [8, 9],
+      "sheet_image": "assets/backgrounds/hades_hall_sheet.png",
+      "prompt_token": "Monumental subterranean throne hall carved from towering black obsidian and dark basalt columns, flickering bronze braziers casting warm amber firelight against vast cool slate-blue shadows, twin carved dark-stone thrones on a raised dais, faint drifting mist"
+    }
+  ]
+}

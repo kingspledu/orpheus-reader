@@ -1,0 +1,105 @@
+{
+  "project": "Orpheus and the Golden Lyre",
+  "style_lock": "Photorealistic 35mm Kodak Portra film photography, natural lighting, authentic skin texture, real woven linen and wool ancient Greek costumes, live-action cinema still, no illustration, no animation, no 3D render",
+  "characters": [
+    {
+      "id": "orpheus",
+      "name": "Orpheus",
+      "role": "Protagonist · Master Musician of Thrace",
+      "group": "Hero",
+      "height_cm": 176,
+      "age": "19-year-old ancient Greek young man",
+      "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "sheet_image": "assets/characters/orpheus_sheet.png",
+      "prompt_token": "Orpheus, a 19-year-old ancient Thracian Greek young man (176cm, lean graceful build), warm Mediterranean olive skin, shoulder-length wavy dark chestnut hair, expressive gentle hazel-brown eyes, wearing a cream hand-woven linen chiton tunic with subtle terracotta-gold geometric hem trim, a soft sage-green wool cloak pinned at one shoulder with a bronze clasp, worn brown leather lace-up sandals, carrying a crafted ancient Greek golden-wood tortoiseshell lyre with seven gleaming gold strings"
+    },
+    {
+      "id": "eurydice",
+      "name": "Eurydice",
+      "role": "Wood Nymph · Orpheus's Beloved Wife",
+      "group": "Hero",
+      "height_cm": 164,
+      "age": "18-year-old ancient Greek young woman",
+      "pages": [4, 5, 8, 9, 10],
+      "sheet_image": "assets/characters/eurydice_sheet.png",
+      "prompt_token": "Eurydice, an 18-year-old ancient Greek young woman (164cm, slender graceful build), warm sunlit olive skin, long flowing dark brown hair loosely half-tied with tiny fresh white wildflowers, bright warm brown eyes and a gentle smile, wearing a soft ivory-and-pale-gold draped linen peplos dress tied with a braided cord at the waist, simple brown leather sandals"
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "role": "God of Music and Light",
+      "group": "Gods",
+      "height_cm": 192,
+      "age": "Radiant timeless ancient Greek man in his late 20s",
+      "pages": [1],
+      "sheet_image": "assets/characters/apollo_sheet.png",
+      "prompt_token": "Apollo, a radiant tall ancient Greek god (192cm, athletic noble build), sunlit bronze skin, curly golden-brown hair crowned with a real fresh green laurel wreath, warm bright amber eyes, wearing a luminous white-and-gold-bordered draped chlamys cloak over a crisp white linen tunic, polished bronze-strapped sandals"
+    },
+    {
+      "id": "calliope",
+      "name": "Calliope",
+      "role": "Muse of Poetry · Orpheus's Mother",
+      "group": "Gods",
+      "height_cm": 172,
+      "age": "Graceful ancient Greek woman in her late 30s",
+      "pages": [1],
+      "sheet_image": "assets/characters/calliope_sheet.png",
+      "prompt_token": "Calliope, a graceful ancient Greek Muse in her late 30s (172cm, poised slender build), warm olive skin, dark chestnut hair braided into a classical Greek chignon, kind wise dark eyes, wearing a deep saffron-ochre and cream pleated linen chiton with a woven shawl, carrying a wooden wax tablet and stylus, simple leather sandals"
+    },
+    {
+      "id": "jason",
+      "name": "Jason",
+      "role": "Captain of the Argo",
+      "group": "Argonauts",
+      "height_cm": 184,
+      "age": "24-year-old ancient Greek hero",
+      "pages": [3],
+      "sheet_image": "assets/characters/jason_sheet.png",
+      "prompt_token": "Jason, a 24-year-old ancient Greek ship captain (184cm, broad muscular build), sun-weathered bronze skin, short rugged dark curly hair and light stubble, resolute dark eyes, wearing a weathered crimson wool cloak over a dark brown leather cuirass and coarse off-white linen tunic, sturdy leather greaves and sandals"
+    },
+    {
+      "id": "charon",
+      "name": "Charon",
+      "role": "Ferryman of the River Styx",
+      "group": "Underworld",
+      "height_cm": 188,
+      "age": "Gaunt ancient weathered man in his 60s",
+      "pages": [7],
+      "sheet_image": "assets/characters/charon_sheet.png",
+      "prompt_token": "Charon, a tall gaunt ancient ferryman in his 60s (188cm, lean sinewy build), pale ash-weathered skin, long unkempt silver-gray beard and deep-set shadowed eyes, wearing a tattered charcoal-gray hooded wool cloak over dark rough-spun tunic, barefoot or ragged leather wraps, holding a long dark weathered wooden ferry pole"
+    },
+    {
+      "id": "cerberus",
+      "name": "Cerberus",
+      "role": "Giant Three-Headed Hound of the Underworld",
+      "group": "Underworld",
+      "height_cm": 155,
+      "age": "Colossal mythical guardian hound",
+      "pages": [7],
+      "sheet_image": "assets/characters/cerberus_sheet.png",
+      "prompt_token": "Cerberus, a colossal photorealistic three-headed ancient Molossian mastiff hound (155cm shoulder height, massive muscular frame), coarse dark charcoal-black fur with faint embers of reddish dust, three realistic fierce mastiff heads with amber eyes, thick bronze-studded leather collar around each neck"
+    },
+    {
+      "id": "hades",
+      "name": "Hades",
+      "role": "King of the Underworld",
+      "group": "Underworld",
+      "height_cm": 196,
+      "age": "Imposing solemn ancient Greek king in his 40s",
+      "pages": [8, 9],
+      "sheet_image": "assets/characters/hades_sheet.png",
+      "prompt_token": "Hades, a towering imposing ancient Greek king in his 40s (196cm, broad regal build), pale marble-toned skin, dark raven-black wavy hair with faint silver streaks, neatly trimmed dark beard, piercing deep-set dark eyes, wearing a heavy dark obsidian-black and charcoal velvet-wool robe with subtle tarnished silver trim and a dark wrought-iron crown, holding a dark iron bident scepter"
+    },
+    {
+      "id": "persephone",
+      "name": "Persephone",
+      "role": "Queen of the Underworld",
+      "group": "Underworld",
+      "height_cm": 173,
+      "age": "Regal compassionate ancient Greek queen in her late 20s",
+      "pages": [8, 9],
+      "sheet_image": "assets/characters/persephone_sheet.png",
+      "prompt_token": "Persephone, a regal compassionate ancient Greek queen in her late 20s (173cm, graceful tall build), luminous fair olive skin, long dark auburn-brown hair crowned with a delicate dark-silver circlet with tiny pomegranate blossoms, gentle empathetic dark eyes, wearing a deep burgundy-pomegranate and charcoal draped silk-linen gown with subtle gold embroidery"
+    }
+  ]
+}

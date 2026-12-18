@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Characters — Orpheus and the Golden Lyre</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .meta-wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .meta-nav { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+    .meta-nav a { padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--border, #d8cfc0); text-decoration: none; color: inherit; font-size: .9rem; }
+    .meta-nav a.active { background: #8c5a2b; color: #fff; border-color: #8c5a2b; }
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .char-card { background: var(--surface, #fffdf9); border: 1px solid var(--border, #e5dccb); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .char-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #d6d6d6; display: block; cursor: zoom-in; }
+    .char-body { padding: 1rem 1.1rem; }
+    .char-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+    .char-head h3 { margin: 0; font-size: 1.15rem; }
+    .badge { font-size: .78rem; padding: .2rem .55rem; border-radius: 999px; background: #f2eadc; color: #6e4720; font-weight: 600; }
+    .char-role { font-size: .86rem; color: #665d52; margin: .25rem 0 .6rem; }
+    .char-token { font-size: .8rem; line-height: 1.45; color: #4a433b; background: #f7f3eb; padding: .6rem .75rem; border-radius: 8px; }
+    .height-box { margin-top: 2.5rem; padding: 1.25rem; border: 1px solid #e5dccb; border-radius: 14px; background: #fffdf9; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 58px; align-items: center; gap: .75rem; margin: .45rem 0; font-size: .9rem; }
+    .bar-track { background: #efe8dc; height: 14px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, #b57c42, #7a4c21); height: 100%; border-radius: 999px; }
+    .lineup-img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #d8d8d8; border-radius: 10px; margin-bottom: 1rem; display: block; }
+  </style>
+</head>
+<body>
+  <div class="meta-wrap">
+    <nav class="meta-nav">
+      <a href="index.html">← 읽기 책으로</a>
+      <a href="characters.html" class="active">캐릭터 일관성</a>
+      <a href="backgrounds.html">배경 시트</a>
+      <a href="vocabulary.html">단어장</a>
+      <a href="activities.html">말하기 활동</a>
+    </nav>
+    <h1>🎶 Orpheus &amp; the Golden Lyre — Character Consistency Bible</h1>
+    <p>모든 등장인물은 <strong>실사 35mm Kodak Portra 스튜디오 스타일</strong>로 외형·복장·상대 신장(cm)을 고정했습니다.</p>
+
+    <div id="charGrid" class="char-grid"></div>
+
+    <section class="height-box">
+      <h2>📏 전체 인물 키 비교 라인업 (Height Lineup · cm)</h2>
+      <img class="lineup-img" src="assets/characters/height_lineup.png" alt="Orpheus Cast Height Lineup" onerror="this.style.display='none'" />
+      <div id="heightBars"></div>
+    </section>
+  </div>
+
+  <script>
+    fetch('data/characters.json').then(r => r.json()).then(data => {
+      const grid = document.getElementById('charGrid');
+      const bars = document.getElementById('heightBars');
+      data.characters.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'char-card';
+        card.innerHTML = `
+          <img src="${c.sheet_image}" alt="${c.name}" onerror="this.style.opacity='0.25'" />
+          <div class="char-body">
+            <div class="char-head">
+              <h3>${c.name}</h3>
+              <span class="badge">${c.height_cm} cm · ${c.group}</span>
+            </div>
+            <div class="char-role">${c.role} · Ch. ${c.pages.join(', ')}</div>
+            <div class="char-token">${c.prompt_token}</div>
+          </div>`;
+        grid.appendChild(card);
+      });
+      const sorted = [...data.characters].sort((a, b) => b.height_cm - a.height_cm);
+      const maxH = Math.max(...sorted.map(x => x.height_cm));
+      sorted.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <strong>${c.name}</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:${(c.height_cm/maxH*100).toFixed(1)}%"></div></div>
+          <span>${c.height_cm} cm</span>`;
+        bars.appendChild(row);
+      });
+    });
+  </script>
+</body>
+</html>
