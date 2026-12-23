@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orpheus Production Playbook &amp; Full Reproduction Kit</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --pb-bg: #faf7f2;
+      --pb-surface: #ffffff;
+      --pb-border: #e5dccb;
+      --pb-accent: #8c5a2b;
+      --pb-accent-soft: #f5ede0;
+      --pb-text: #2b241d;
+      --pb-muted: #665d52;
+      --pb-code-bg: #1f1b18;
+      --pb-code-fg: #f3ece2;
+    }
+    body.dark-pb {
+      --pb-bg: #161412;
+      --pb-surface: #211d1a;
+      --pb-border: #36302a;
+      --pb-accent: #d49b63;
+      --pb-accent-soft: #2e261f;
+      --pb-text: #f3ece2;
+      --pb-muted: #b5a99a;
+    }
+    body { background: var(--pb-bg); color: var(--pb-text); margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; }
+    .pb-wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+    .pb-nav { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+    .pb-nav-links { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .pb-nav a, .pb-btn { padding: .48rem .95rem; border-radius: 999px; border: 1px solid var(--pb-border); text-decoration: none; color: var(--pb-text); background: var(--pb-surface); font-size: .88rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; }
+    .pb-nav a.active, .pb-btn.primary { background: var(--pb-accent); color: #fff; border-color: var(--pb-accent); }
+    .pb-hero { background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 18px; padding: 2rem; margin-bottom: 1.75rem; box-shadow: 0 4px 20px rgba(0,0,0,.04); }
+    .pb-eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pb-accent); font-weight: 700; margin-bottom: .5rem; }
+    .pb-hero h1 { margin: 0 0 .65rem; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
+    .pb-hero p { margin: 0 0 1.25rem; color: var(--pb-muted); max-width: 78ch; }
+    .pb-cta { display: flex; gap: .65rem; flex-wrap: wrap; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .85rem; margin: 1.5rem 0 2rem; }
+    .kpi-card { background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 14px; padding: 1rem 1.1rem; }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--pb-accent); line-height: 1.2; }
+    .kpi-lbl { font-size: .8rem; color: var(--pb-muted); margin-top: .25rem; }
+    .pb-sec { margin-top: 2.5rem; }
+    .pb-sec h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+    .pb-sec-sub { color: var(--pb-muted); font-size: .92rem; margin: 0 0 1.15rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .res-card { background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 14px; padding: 1.15rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; }
+    .res-card h3 { margin: 0 0 .25rem; font-size: 1.03rem; }
+    .res-card p { margin: 0; font-size: .86rem; color: var(--pb-muted); }
+    .res-links { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .res-links a { font-size: .8rem; padding: .32rem .72rem; border-radius: 8px; background: var(--pb-accent-soft); color: var(--pb-accent); text-decoration: none; font-weight: 600; }
+    .phase-list { display: grid; gap: .85rem; }
+    .phase-item { background: var(--pb-surface); border: 1px solid var(--pb-border); border-left: 4px solid var(--pb-accent); border-radius: 12px; padding: 1rem 1.2rem; }
+    .phase-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+    .phase-head h3 { margin: 0; font-size: 1rem; }
+    .phase-tag { font-size: .75rem; padding: .18rem .55rem; border-radius: 999px; background: var(--pb-accent-soft); color: var(--pb-accent); font-weight: 600; }
+    .phase-item p { margin: .45rem 0 0; font-size: .88rem; color: var(--pb-muted); }
+    .code-box { background: var(--pb-code-bg); color: var(--pb-code-fg); border-radius: 14px; overflow: hidden; border: 1px solid #352f29; }
+    .code-bar { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; background: #2a241f; border-bottom: 1px solid #3c342d; gap: .5rem; flex-wrap: wrap; }
+    .code-tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .code-tab { background: transparent; color: #cfc3b4; border: 1px solid #4d433a; padding: .3rem .7rem; border-radius: 8px; font-size: .8rem; cursor: pointer; }
+    .code-tab.active { background: #8c5a2b; color: #fff; border-color: #8c5a2b; }
+    .code-box pre { margin: 0; padding: 1.1rem; overflow-x: auto; font-size: .82rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    table.res-table { width: 100%; border-collapse: collapse; background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 12px; overflow: hidden; font-size: .86rem; }
+    table.res-table th, table.res-table td { padding: .65rem .85rem; border-bottom: 1px solid var(--pb-border); text-align: left; }
+    table.res-table th { background: var(--pb-accent-soft); color: var(--pb-accent); font-weight: 600; }
+    .sha-chip { font-family: ui-monospace, Consolas, monospace; font-size: .76rem; background: var(--pb-accent-soft); color: var(--pb-accent); padding: .2rem .5rem; border-radius: 6px; word-break: break-all; }
+    .coloring-preview { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; align-items: center; background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 16px; padding: 1.25rem; }
+    .coloring-preview img { width: 100%; border-radius: 10px; border: 1px solid var(--pb-border); background: #fff; }
+    @media (max-width: 760px) { .coloring-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="pb-wrap">
+    <nav class="pb-nav">
+      <div class="pb-nav-links">
+        <a href="index.html">← 읽기 책으로 (315장면)</a>
+        <a href="characters.html">캐릭터 일관성</a>
+        <a href="backgrounds.html">배경 시트</a>
+        <a href="vocabulary.html">단어장</a>
+        <a href="activities.html">말하기 활동</a>
+        <a href="playbook.html" class="active">제작·재현 가이드</a>
+      </div>
+      <button class="pb-btn" id="themeToggle" type="button">🌙 다크 모드</button>
+    </nav>
+
+    <header class="pb-hero">
+      <div class="pb-eyebrow">OPEN REPRODUCTION PLAYBOOK · ORPHEUS AND THE GOLDEN LYRE</div>
+      <h1>🎶 오르페우스 올인원 영어 읽기 수업 패키지<br/>전체 제작 기록 &amp; 100% 재현 리소스 허브</h1>
+      <p>
+        Lexile 250L / AR 2.0 원문 집필부터 3중 일관성 바이블(실사 35mm Kodak Portra), <strong>315장면 시네마틱 2×2 자동 분할 파이프라인</strong>,
+        가로모드 인터랙티브 리더, <code>dramatic-tts-2</code> 오디오북 검수 대본, 그리고 루브르 박물관 A4 가로 컬러링 페이지까지
+        이 프로젝트의 모든 산출물과 재현 코드를 공개합니다.
+      </p>
+      <div class="pb-cta">
+        <a class="pb-btn primary" href="reproduction/orpheus-reproduction-kit.zip" download>📦 전체 재현 키트 ZIP 다운로드 (29개 핵심 파일)</a>
+        <a class="pb-btn" href="reproduction/ORPHEUS_REPRODUCTION_MANUAL.md" target="_blank">📄 전체 재현 매뉴얼 (Markdown)</a>
+        <a class="pb-btn" href="reproduction/manifest.json" target="_blank">🔐 SHA-256 무결성 매니페스트</a>
+        <a class="pb-btn" href="https://github.com/kingspledu/orpheus-reader" target="_blank">💻 GitHub 저장소 ↗</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="프로젝트 주요 지표">
+      <div class="kpi-card"><div class="kpi-val">1,814</div><div class="kpi-lbl">영어 단어 수 (+5.28% vs Bellerophon)</div></div>
+      <div class="kpi-card"><div class="kpi-val">315</div><div class="kpi-lbl">실사 시네마틱 장면 (평균 2.32/문장)</div></div>
+      <div class="kpi-card"><div class="kpi-val">9명 · 6곳</div><div class="kpi-lbl">캐릭터 턴어라운드 &amp; 핵심 배경 바이블</div></div>
+      <div class="kpi-card"><div class="kpi-val">79 시트</div><div class="kpi-lbl">2×2 워터마크 격리 시트 (54+25)</div></div>
+      <div class="kpi-card"><div class="kpi-val">173 발화</div><div class="kpi-lbl">9인 고정 배역 TTS 검수 대본</div></div>
+      <div class="kpi-card"><div class="kpi-val">A4 300DPI</div><div class="kpi-lbl">루브르 박물관 외곽선 컬러링 PDF</div></div>
+    </section>
+
+    <section class="pb-sec">
+      <h2>1. 공개 산출물 바로가기 (Live Deliverables)</h2>
+      <p class="pb-sec-sub">GitHub Pages에 실시간 배포된 모든 웹페이지와 인쇄용 자료입니다.</p>
+      <div class="card-grid">
+        <article class="res-card">
+          <div>
+            <h3>📖 메인 인터랙티브 리더 (315장면)</h3>
+            <p>페이지·가로모드·스크롤 전환, 전체화면 플로팅 메뉴, 좌측 핀치줌(1×~4×), 우측 70pt 독립 스크롤, 클릭 전용 단어 팝업(8배).</p>
+          </div>
+          <div class="res-links"><a href="index.html">리더 열기 ↗</a><a href="orpheus.md" target="_blank">원문 orpheus.md</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <h3>🧍 캐릭터 일관성 &amp; 키 비교 라인업</h3>
+            <p>9명 단독 16:9 실사 스튜디오 턴어라운드 시트 + cm 스케일 바 + 전체 키 비교 라인업.</p>
+          </div>
+          <div class="res-links"><a href="characters.html">캐릭터 페이지 ↗</a><a href="data/characters.json" target="_blank">characters.json</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <h3>🏞️ 핵심 배경 4뷰 로케이션 바이블</h3>
+            <p>트라키아 숲·아르고호·결혼 들판·동굴 계단·스틱스 강·하데스 왕좌 홀 6개 실사 로케이션 4뷰 시트.</p>
+          </div>
+          <div class="res-links"><a href="backgrounds.html">배경 페이지 ↗</a><a href="data/backgrounds.json" target="_blank">backgrounds.json</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <h3>📚 단어장 &amp; 스몰토크 말하기 활동</h3>
+            <p>AR 2.0 어휘 58개(영영·한국어·발음·루비)와 Ch.1~11 + 루브르 조각 감상 교육자용 스몰토크 질문.</p>
+          </div>
+          <div class="res-links"><a href="vocabulary.html">단어장 ↗</a><a href="activities.html">말하기 활동 ↗</a><a href="data/vocab_data.js" target="_blank">vocab_data.js</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <h3>🎙️ 오디오북(TTS) 검수 대본 (dramatic-tts-2)</h3>
+            <p>9명 고정 배역(Gacrux·Puck·Aoede 등), 11챕터 173발화 분리 및 공식 review_script.py 검증 통과.</p>
+          </div>
+          <div class="res-links"><a href="tts_pipeline/script-review/DRAMA_SCRIPT.html" target="_blank">검수 대본 HTML ↗</a><a href="tts_pipeline/orpheus_drama_source.json" target="_blank">소스 JSON</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <h3>🎨 루브르 박물관 A4 가로 컬러링 페이지</h3>
+            <p>피에르 프랑크빌(1598) 《동물들을 매혹하는 오르페우스》 드라마틱 로우 앵글 선화 + 색칠 가능한 외곽선 텍스트.</p>
+          </div>
+          <div class="res-links"><a href="coloring/orpheus_louvre_coloring_A4_landscape.pdf" target="_blank">PDF 다운로드 ↗</a><a href="coloring/orpheus_louvre_coloring_A4_landscape.png" target="_blank">고해상도 PNG</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pb-sec">
+      <h2>2. 루브르 박물관 유물 컬러링 페이지 미리보기</h2>
+      <div class="coloring-preview">
+        <img src="coloring/orpheus_louvre_coloring_A4_landscape.png" alt="Orpheus Louvre Museum A4 Landscape Coloring Page" />
+        <div>
+          <h3 style="margin-top:0;">Orpheus Charming the Animals (1598)</h3>
+          <p style="color:var(--pb-muted);font-size:.9rem;">
+            파리 루브르 박물관 실제 소장작인 피에르 프랑크빌의 대리석 조각상(리라를 연주하며 발치의 세 머리 개 케르베로스를 잠재우는 오르페우스)을
+            웅장한 갤러리 아치와 로우 앵글 원근감으로 재구성했습니다. 모든 텍스트(<code>ORPHEUS · LOUVRE MUSEUM · PARIS</code>)는 아이들이 안쪽을 색칠할 수 있도록 순수 외곽선만 남겼으며,
+            정확한 <strong>A4 가로 비율(3508×2480 px, 300 DPI)</strong>로 제작했습니다.
+          </p>
+          <div class="pb-cta">
+            <a class="pb-btn primary" href="coloring/orpheus_louvre_coloring_A4_landscape.pdf" download>🖨️ A4 가로 PDF 인쇄용 다운로드</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-sec">
+      <h2>3. 전체 제작 파이프라인 (Phase 0 – Phase 6)</h2>
+      <p class="pb-sec-sub">실제 제작 과정에서 적용한 검증 규칙과 트러블슈팅 노하우까지 모두 기록했습니다.</p>
+      <div class="phase-list">
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 0 · 영웅 리서치 &amp; 분량 기준 측정</h3><span class="phase-tag">1,814 words (+5.28%)</span></div>
+          <p>기존 <code>bellerophon-reader</code>(1,723 words)를 실측한 뒤 오르페우스의 세상에서 가장 잘 알려진 사실 10가지와 루브르 박물관 유물(프랑크빌 1598 대리석 조각상)을 확정했습니다.</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 1 · Lexile 250L / AR 2.0 원문 집필 &amp; 최소 단위 샷 리스트</h3><span class="phase-tag">136문장 → 315장면</span></div>
+          <p>뉴욕 동화책 작가 톤의 11챕터 원문을 집필하고, 1차 216장면(54시트) + 2차 시네마틱 클로즈업/ECU/OTS/챕터 오프닝 99장면(25시트)으로 총 315장면을 설계했습니다.</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 2 · 실사 35mm Kodak Portra 3중 일관성 바이블</h3><span class="phase-tag">캐릭터 9 + 라인업 + 배경 6</span></div>
+          <p>모든 등장인물의 외형·의상·신장(cm)을 <code>characters.json</code>으로, 6개 로케이션을 <code>backgrounds.json</code>으로 고정하고 16:9 스튜디오 시트를 선행 제작했습니다.</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 3 · Aside FLOW 다중 탭 2×2 워터마크 격리 생성 &amp; 자동 4분할</h3><span class="phase-tag">워터마크 0% · MD5·육안 검수</span></div>
+          <p>Nano Banana 3 한도 도달 시 Nano Banana 2.1로 자동 전환하고, ProseMirror <code>execCommand('insertText')</code> 안정 입력 + 좌측 86% 2×2 / 우측 14% 순백 여백 규격 + Pillow 89% 역스캔 자동 크롭을 적용했습니다. 생성 후 전체 79시트 + 16바이블 시트를 컨택트 시트로 전수 육안 검수해 이전 프로젝트 타일 혼입 3건(<code>eurydice</code>, <code>cerberus</code>, <code>sheet_003</code>)을 100% 교체했습니다.</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 4 · 가로모드 인터랙티브 리더 &amp; GitHub Pages 공개 배포</h3><span class="phase-tag">HTTP 200 · 템플릿 잔재 0건</span></div>
+          <p>가로모드(좌측 고정 핀치줌 + 우측 70pt 독립 스크롤), 전체화면 플로팅 메뉴, 클릭 전용 8배 단어 팝업을 구축하고 템플릿 잔재 0건 검증 후 GitHub Pages에 공개 배포했습니다.</p>
+        </div>
+        <div class="phase-item">
+          <div class="phase-head"><h3>Phase 5–6 · 오디오북(TTS) 검수 대본 &amp; 루브르 A4 컬러링 페이지</h3><span class="phase-tag">dramatic-tts-2 · 300 DPI PDF</span></div>
+          <p><code>audiobook-reader-skill</code> 공식 소스 SHA-256 검증 후 9인 배역 173발화 검수 대본(<code>DRAMA_SCRIPT.html</code>)을 생성하고, 루브르 A4 가로 외곽선 컬러링 PDF를 완성했습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-sec">
+      <h2>4. 복사해서 바로 쓰는 재현 프롬프트 &amp; 실행 코드</h2>
+      <p class="pb-sec-sub">새 영웅 프로젝트에 그대로 붙여넣어 100% 동일하게 재현할 수 있습니다.</p>
+      <div class="code-box">
+        <div class="code-bar">
+          <div class="code-tabs">
+            <button class="code-tab active" data-tab="oneshot">① AI 원샷 재현 프롬프트</button>
+            <button class="code-tab" data-tab="story">② 동화책 원문 집필 프롬프트</button>
+            <button class="code-tab" data-tab="flow">③ Aside FLOW 자동화 핵심 JS</button>
+            <button class="code-tab" data-tab="cli">④ 로컬 빌드·재현 CLI</button>
+          </div>
+          <button class="pb-btn" id="copyCodeBtn" type="button" style="padding:.3rem .75rem;font-size:.78rem;">📋 복사</button>
+        </div>
+        <pre id="codeContent"></pre>
+      </div>
+    </section>
+
+    <section class="pb-sec">
+      <h2>5. 전체 재현 리소스 다운로드 목록</h2>
+      <p class="pb-sec-sub" id="zipMeta">매니페스트 불러오는 중...</p>
+      <div style="overflow-x:auto;">
+        <table class="res-table">
+          <thead>
+            <tr><th>파일 경로</th><th>분류</th><th>크기</th><th>바로 열기 / 다운로드</th></tr>
+          </thead>
+          <tbody id="resTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SNIPPETS = {
+      oneshot: `다음 영웅 [영웅 이름]으로 https://kingspledu.github.io/orpheus-reader/playbook.html 과 동일한 올인원 영어 읽기 수업 패키지를 처음부터 끝까지 제작하고 GitHub Pages에 공개 배포해 줘:
+
+1. [리서치 & 원문 집필]
+   - 해당 영웅의 세상에서 가장 잘 알려진 사실 10가지를 조사해 11개 챕터로 구성해.
+   - Lexile 250L / AR 2.0, American English (New York) 유명 동화책 작가 톤, 분량은 약 1,800 words 수준으로 작성해.
+   - 직접적인 교훈과 교육자용 스몰토크 질문을 포함해.
+
+2. [3중 일관성 바이블 — 실사 35mm Kodak Portra 고정]
+   - characters.json(단독 16:9 턴어라운드 + 전체 키 비교 라인업 → characters.html)과 backgrounds.json(핵심 배경 4뷰 시트 → backgrounds.html)을 먼저 구축해.
+
+3. [초정밀 시네마틱 장면 분할 & 2×2 자동 분할]
+   - 최소 1문장 = 1장면, 긴 문장 및 클라이맥스는 2~3장면(챕터 오프닝 샷 + ECU/CU/OTS 클로즈업 포함, 약 300+ 장면)으로 분할해.
+   - 16:9 캔버스 좌측 86% 2×2 / 우측 14% 순백(#FFFFFF) 워터마크 격리 규격으로 생성하고, MD5 중복 검사 + 컨택트 시트 육안 전수 검수 후 Pillow 89% 역스캔으로 4분할해.
+
+4. [가로모드 리더 & TTS & 루브르 컬러링 페이지]
+   - [페이지 | 가로모드 | 스크롤] + [전체화면 플로팅 메뉴 + 핀치줌 1×~4× + 우측 70pt 독립 스크롤 + 클릭 단어 팝업 8배] UI를 적용해.
+   - audiobook-reader-skill(dramatic-tts-2) 규약으로 배역표·검수 대본을 생성해.
+   - 루브르 박물관 소장 관련 유물 1점을 드라마틱한 구도의 A4 가로(1:1.414, 300 DPI) 외곽선 텍스트 컬러링 페이지(PNG + PDF)로 제작해.`,
+
+      story: `너는 유명한 뉴욕의 동화책 작가야.
+선정한 영웅에 대해 세상에서 가장 잘 알려진 사실 10가지를 중심으로 11개 챕터(Ch.1~10 이야기 + Ch.11 교훈과 스몰토크)를 작성해 줘.
+
+- Lexile 250L 수준으로 써 줘.
+- 영어로 작성해: American English (New York)
+- AR 2.0 수준의 독서를 하는 어린이들이 공감하고 자주 쓰는 어휘를 중심으로 써 줘.
+- 분량은 약 1,810 words 내외(이전 Bellerophon 리더 대비 +5% 증량)로 맞춰 줘.
+- 이 이야기에서 배울 수 있는 교훈을 직접적으로 넣고, 읽어주는 교육자와 자연스럽게 스몰토크가 가능하게 해 줘.`,
+
+      flow: `// Aside Browser Google Flow v2.1 안정 입력 + 최상단 타일 감시 핵심 패턴
+// 전체 스크립트: scripts/flow_rotation_engine.js
+async function sendFlowPrompt(p, promptText) {
+  const tb = p.locator('div[role="textbox"][contenteditable="true"]').first();
+  await tb.click();
+  await p.evaluate((text) => {
+    const el = document.querySelector('div[role="textbox"][contenteditable="true"]');
+    el.focus();
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('delete', false, null);
+    document.execCommand('insertText', false, text);
+  }, promptText);
+  await p.locator('button[aria-label="Start generation"], button[aria-label="생성 시작"]').first().click();
+}`,
+
+      cli: `# 1. 저장소 클론
+git clone https://github.com/kingspledu/orpheus-reader.git
+cd orpheus-reader
+
+# 2. 원문 → 1차 데이터(216장면) 및 샷 리스트 빌드
+python scripts/build_story_data.py
+
+# 3. 시네마틱 클로즈업/오프닝 확장 (315장면)
+python scripts/expand_cinematic_scenes.py
+
+# 4. 2x2 워터마크 격리 시트 → 89% 역스캔 4분할 크롭
+python scripts/crop_2x2_sheets.py
+
+# 5. dramatic-tts-2 오디오북 검수 대본 생성
+python scripts/build_tts_review.py`
+    };
+
+    const codeEl = document.getElementById('codeContent');
+    let curTab = 'oneshot';
+    codeEl.textContent = SNIPPETS[curTab];
+    document.querySelectorAll('.code-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curTab = btn.dataset.tab;
+        codeEl.textContent = SNIPPETS[curTab];
+      });
+    });
+    document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(SNIPPETS[curTab]);
+      const b = document.getElementById('copyCodeBtn');
+      b.textContent = '✅ 복사됨';
+      setTimeout(() => b.textContent = '📋 복사', 1600);
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark-pb');
+      const d = document.body.classList.contains('dark-pb');
+      document.getElementById('themeToggle').textContent = d ? '☀️ 라이트 모드' : '🌙 다크 모드';
+    });
+
+    function classify(p) {
+      if (p.startsWith('scripts/')) return '자동화 스크립트';
+      if (p.startsWith('data/')) return '바이블 · 프롬프트 · 데이터';
+      if (p.startsWith('tts_pipeline/')) return '오디오북(TTS) 파이프라인';
+      if (p.startsWith('reproduction/')) return '재현 매뉴얼';
+      if (p.endsWith('.md')) return '영어 원문';
+      return '웹 리더 UI 소스';
+    }
+
+    fetch('reproduction/manifest.json').then(r => r.json()).then(m => {
+      document.getElementById('zipMeta').innerHTML =
+        `통합 재현 키트 ZIP: <strong>${m.kit_zip.file_count}개 파일</strong> (${(m.kit_zip.bytes/1024).toFixed(1)} KB) · SHA-256: <span class="sha-chip">${m.kit_zip.sha256}</span>`;
+      const tbody = document.getElementById('resTableBody');
+      m.files.forEach(f => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><code>${f.path}</code></td>
+          <td>${classify(f.path)}</td>
+          <td>${(f.bytes / 1024).toFixed(1)} KB</td>
+          <td><a href="${f.path}" target="_blank" style="color:var(--pb-accent);font-weight:600;text-decoration:none;">열기 ↗</a></td>`;
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

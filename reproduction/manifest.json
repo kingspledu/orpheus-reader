@@ -1,0 +1,176 @@
+{
+  "project": "Orpheus and the Golden Lyre",
+  "canonical_url": "https://kingspledu.github.io/orpheus-reader/",
+  "playbook_url": "https://kingspledu.github.io/orpheus-reader/playbook.html",
+  "repo_url": "https://github.com/kingspledu/orpheus-reader",
+  "metrics": {
+    "chapters": 11,
+    "words": 1814,
+    "word_delta_vs_bellerophon": "+5.28%",
+    "total_scenes": 315,
+    "base_scenes": 216,
+    "cinematic_closeup_scenes": 99,
+    "characters": 9,
+    "locations": 6,
+    "vocab_words": 58,
+    "tts_utterances": 173,
+    "coloring_dpi": 300,
+    "coloring_size_px": [
+      3508,
+      2480
+    ]
+  },
+  "kit_zip": {
+    "path": "reproduction/orpheus-reproduction-kit.zip",
+    "bytes": 186947,
+    "sha256": "0991e23675d6443135fdb98808d85e5b7cddacff8d39776d4809a72b29656d73",
+    "file_count": 29
+  },
+  "files": [
+    {
+      "path": "orpheus.md",
+      "bytes": 10176,
+      "sha256": "2d0e5468012424b106fa773399670523dfdb12ac556bafab5f8bd6210d5a1827"
+    },
+    {
+      "path": "index.html",
+      "bytes": 19497,
+      "sha256": "c90f0de558ddf964997990e7eb3eadc464350dc5dacf8e6139876bc7c280accc"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 36705,
+      "sha256": "cdf6b6a14d488b97ecdb295f652b184765364ff38dcbb35cc850ce364b652d96"
+    },
+    {
+      "path": "app.js",
+      "bytes": 51659,
+      "sha256": "0600fc760e7592c3ccbe149943c5156ae40adfdd278a1c11b9e53d80fcbbab2c"
+    },
+    {
+      "path": "audio-player.css",
+      "bytes": 5504,
+      "sha256": "90626d49d7d9ab74de1bf7c2058c7fed3668ed7a7eab7dd87b043b40566568e7"
+    },
+    {
+      "path": "audio-player.js",
+      "bytes": 22907,
+      "sha256": "6c34bcf215a1a6d938146962cbdcb9f14390429c82c9f70c1cf6e6961871a5b6"
+    },
+    {
+      "path": "characters.html",
+      "bytes": 4669,
+      "sha256": "bacfe5bf7307235bfbe98539ccf4565f045091bfae71111d588885240d5bf4bb"
+    },
+    {
+      "path": "backgrounds.html",
+      "bytes": 2634,
+      "sha256": "a8ffb7698946d5c4546e2d5ef4356c1478ae7b86657c0c0c91e395617b8e172e"
+    },
+    {
+      "path": "vocabulary.html",
+      "bytes": 11192,
+      "sha256": "7d58447018e4db0b28975e47099e999dddc9ac4161a0fbbda7a5bc71c3575cea"
+    },
+    {
+      "path": "activities.html",
+      "bytes": 4703,
+      "sha256": "663e22ab1fe32b3d85177eb6ebfc98d74c8e12537d7b54f181ddfd8d1329c3c5"
+    },
+    {
+      "path": "data/characters.json",
+      "bytes": 6419,
+      "sha256": "cfb1854fcf35423a98a701075989a078e2847e0e48acbecdfd92be572f2e3690"
+    },
+    {
+      "path": "data/backgrounds.json",
+      "bytes": 3053,
+      "sha256": "9d80d3a3fb34cb720b0748fb7c998c440e66d02b425f4c62ab2a377508d3beaf"
+    },
+    {
+      "path": "data/book_data.js",
+      "bytes": 46913,
+      "sha256": "d1e4230c7f642c91dd87e1dd9b9d6dfcd021c67e219e966dd50bbdca7572fcad"
+    },
+    {
+      "path": "data/scenes.json",
+      "bytes": 356080,
+      "sha256": "0c72c9ecd46002b2bc0852a137659abac866954c80e6cbb5d9231b7309cd9a78"
+    },
+    {
+      "path": "data/scenes_data.js",
+      "bytes": 191179,
+      "sha256": "0cdd5a07bfadf7cb2e402d7ee26deee2ee752fe207102b8f5cf8e51e050899aa"
+    },
+    {
+      "path": "data/sheets_2x2.json",
+      "bytes": 311970,
+      "sha256": "560be8ee5c73f16ff11c8d8ef3e793683e982223605fc0e25833ebb5f685fe95"
+    },
+    {
+      "path": "data/cinematic_sheets_26.json",
+      "bytes": 136538,
+      "sha256": "9dc6b2c24fb33c14d604a7b99b0440f7768d47d8585a1d9c93bee2ab4712aaef"
+    },
+    {
+      "path": "data/vocab_data.js",
+      "bytes": 19343,
+      "sha256": "e790c4266afa3327ab3c65ad5bc635773edbe66382fabd571fdb46c06c7c621d"
+    },
+    {
+      "path": "data/illustrations_manifest.js",
+      "bytes": 4439,
+      "sha256": "e50e569176fc82d45445e66a3dc1ec7221ac3f2d477af845b620491d39bbffbc"
+    },
+    {
+      "path": "scripts/build_story_data.py",
+      "bytes": 20959,
+      "sha256": "8cdfb83e5eb31f80049fe24b4323c72e7e53d0ea3939bdbb904a7c3315a822ad"
+    },
+    {
+      "path": "scripts/expand_cinematic_scenes.py",
+      "bytes": 13791,
+      "sha256": "f133371e3f1c6ed723ba5c4ecc3cede858d1c3472c0a55b592fac13fd68f2cb4"
+    },
+    {
+      "path": "scripts/crop_2x2_sheets.py",
+      "bytes": 3779,
+      "sha256": "6d2d83df6c19e786ce582d1330b333981614b87ade54f0db76c8b64103c2ed39"
+    },
+    {
+      "path": "scripts/flow_rotation_engine.js",
+      "bytes": 5715,
+      "sha256": "98b89e31eb7e1d66b147ff0ec4cd44b5ca4c2c4353245f6eefb8bab9f2bc3c08"
+    },
+    {
+      "path": "scripts/build_tts_review.py",
+      "bytes": 10186,
+      "sha256": "3aa42e33218071704d25c916519b71a3582055ef9419f7e6273d5643e6a1b61b"
+    },
+    {
+      "path": "tts_pipeline/orpheus_drama_source.json",
+      "bytes": 304489,
+      "sha256": "0078e201ff57f36af38eb358647aeba8ee2c28313f5626f344dd053652eee310"
+    },
+    {
+      "path": "tts_pipeline/script-review/DRAMA_SCRIPT.html",
+      "bytes": 429230,
+      "sha256": "06e9592de0b537bd168c2f3d10af1f4c660a7ddf41bd2db229eef9b127ee1c58"
+    },
+    {
+      "path": "tts_pipeline/script-review/DRAMA_SCRIPT.md",
+      "bytes": 311371,
+      "sha256": "d93682a4dd956d38193bc12f54c23f93ff78acd969dba5a998a6e7cde5942eda"
+    },
+    {
+      "path": "tts_pipeline/script-review/REVIEW_MANIFEST.json",
+      "bytes": 376,
+      "sha256": "6d5859c262736cbbd2d36abf87667523382a4f117a71d3119a0119764eba73d0"
+    },
+    {
+      "path": "reproduction/ORPHEUS_REPRODUCTION_MANUAL.md",
+      "bytes": 9531,
+      "sha256": "ace85e75abf7c148cdb71e786d638c7c03bb6499606c88edc65ed47172d826ae"
+    }
+  ]
+}
